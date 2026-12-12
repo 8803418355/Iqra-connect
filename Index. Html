@@ -156,5 +156,25 @@ function addHomework(){
  render();
 }
 </script>
-</body>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+import { getAuth } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+import { getFirestore } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBF0EYcHPaUJ_dGgb9ALdwXHIwe2HiBH7M",
+  authDomain: "iqra-connect.firebaseapp.com",
+  projectId: "iqra-connect",
+  storageBucket: "iqra-connect.firebasestorage.app",
+  messagingSenderId: "892968045877",
+  appId: "1:892968045877:web:b5e606e548e4844177507c",
+  measurementId: "G-79V3ZRC8GF"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+console.log("IQRA Connect Firebase connected!");
+</script> </body>
 </html>
