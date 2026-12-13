@@ -4,53 +4,39 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>IQRA Connect</title>
+<title>IQRA Connect | Iqra Educational Hub</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f1f5f3;color:#172b25}
-header{background:#075e45;color:white;padding:22px 16px;text-align:center}
-header h1{margin:0;font-size:27px}
-header p{margin:7px 0 0;font-size:14px}
-main{max-width:650px;margin:22px auto;padding:14px}
-.card{background:white;padding:20px;border-radius:14px;margin-bottom:15px;box-shadow:0 2px 9px #00000010}
-h2{margin-top:0;color:#075e45}
-input,select,textarea{width:100%;padding:13px;margin:8px 0;border:1px solid #ccd7d1;border-radius:8px;font-size:16px}
-button{background:#087b57;color:white;border:0;padding:12px 17px;border-radius:8px;font-size:15px;cursor:pointer}
-button.secondary{background:#64756d}
-button.danger{background:#b33b3b}
-.actions{display:flex;gap:8px;flex-wrap:wrap}
-.item{padding:12px;background:#f0f6f3;border-radius:9px;margin:9px 0;overflow-wrap:anywhere}
-.small{font-size:12px;color:#66766f}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#172033}
+header{background:#075b46;color:white;padding:22px;text-align:center}
+header h1{margin:0;font-size:28px}
+header p{margin:8px 0 0}
+.container{max-width:950px;margin:25px auto;padding:15px}
+.card{background:white;padding:22px;border-radius:12px;margin-bottom:18px;box-shadow:0 3px 12px #00000010}
+input,select,textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #cbd5e1;border-radius:7px;font-size:15px}
+button{background:#087653;color:white;border:0;padding:12px 18px;border-radius:7px;cursor:pointer;font-size:15px;margin:5px}
+button:hover{background:#064d38}
+.secondary{background:#475569}
 .hidden{display:none}
-footer{text-align:center;color:#738078;padding:20px;font-size:13px}
+.nav{display:flex;flex-wrap:wrap;gap:5px}
+.item{background:#f8fafc;border-left:4px solid #087653;padding:12px;margin:10px 0;border-radius:5px}
+footer{text-align:center;padding:20px;color:#64748b}
 </style>
 </head>
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
-import { getAuth } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
-import { getFirestore } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
+<body>
 
-const firebaseConfig = {
-  // Add your Firebase configuration here
-};
-
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
-
-console.log("IQRA Connect Firebase connected");
-</script><
-body>
 <header>
 <h1>IQRA CONNECT</h1>
-<p>Connecting Students, Teachers and Parents</p>
+<p>Iqra Educational Hub, Sankoo, Kargil</p>
+<p>Learn • Connect • Grow</p>
 </header>
 
-<main>
-<section class="card" id="login">
-<h2>Welcome to IQRA Connect</h2>
-<p>Choose your role to enter the demonstration portal.</p>
-<input id="person" placeholder="Enter your name">
+<div class="container">
+
+<section id="login" class="card">
+<h2>Welcome to Iqra Connect</h2>
+<p>Enter your name and choose your role to open the demonstration dashboard.</p>
+<input id="person" placeholder="Enter your full name">
 <select id="role">
 <option value="">Select your role</option>
 <option>Student</option>
@@ -58,161 +44,144 @@ body>
 <option>Parent</option>
 <option>Administrator</option>
 </select>
-<button onclick="login()">Enter Portal</button>
-<p class="small">Demonstration version. No password or secure account authentication is configured.</p>
+<button onclick="login()">Continue</button>
+<p id="loginError" style="color:#b91c1c"></p>
 </section>
 
-<section id="portal" class="hidden">
+<section id="dashboard" class="hidden">
 <div class="card">
-<h2 id="welcome">Dashboard</h2>
-<div class="actions">
-<button onclick="show('notices')">Notices</button>
-<button onclick="show('chat')">Messages</button>
-<button onclick="show('homework')">Homework</button>
-<button class="secondary" onclick="logout()">Logout</button>
+<h2 id="welcome"></h2>
+<p id="roleText"></p>
+<button class="secondary" onclick="logout()">Log out</button>
+</div>
+
+<div class="card">
+<h3>Dashboard</h3>
+<div class="nav">
+<button onclick="showSection('notices')">Notices</button>
+<button onclick="showSection('homework')">Homework</button>
+<button onclick="showSection('messages')">Messages</button>
 </div>
 </div>
 
-<section id="notices" class="card">
-<h2>School Notices</h2>
+<div id="notices" class="card">
+<h3>Announcements and Notices</h3>
 <div id="noticeList"></div>
 <div id="noticeForm" class="hidden">
-<textarea id="noticeText" placeholder="Write a school notice"></textarea>
+<textarea id="noticeInput" placeholder="Write a new notice"></textarea>
 <button onclick="addNotice()">Publish Notice</button>
 </div>
-</section>
+</div>
 
-<section id="chat" class="card hidden">
-<h2>Messages</h2>
-<div id="messageList"></div>
-<input id="messageText" placeholder="Write a message">
-<button onclick="sendMessage()">Send Message</button>
-<p class="small">Messages in this demonstration are stored only in this browser.</p>
-</section>
-
-<section id="homework" class="card hidden">
-<h2>Homework Updates</h2>
+<div id="homework" class="card hidden">
+<h3>Homework</h3>
 <div id="homeworkList"></div>
 <div id="homeworkForm" class="hidden">
-<input id="homeworkTitle" placeholder="Subject or class">
-<textarea id="homeworkText" placeholder="Enter homework details"></textarea>
-<button onclick="addHomework()">Post Homework</button>
+<input id="homeworkInput" placeholder="Enter homework details">
+<button onclick="addHomework()">Add Homework</button>
+</div>
+</div>
+
+<div id="messages" class="card hidden">
+<h3>Messages</h3>
+<div id="messageList"></div>
+<input id="messageInput" placeholder="Write a message">
+<button onclick="addMessage()">Send Message</button>
 </div>
 </section>
-</section>
-</main>
+
+</div>
 
 <footer>
-IQRA Educational Hub, Sankoo, Kargil<br>
-IQRA Connect · School Communication Portal
+<p>IQRA CONNECT | Iqra Educational Hub, Sankoo, Kargil</p>
+<p>Medical • Non-Medical • Commerce</p>
 </footer>
 
 <script>
-let currentName="", currentRole="";
-const getData=(key)=>JSON.parse(localStorage.getItem(key)||"[]");
-const saveData=(key,data)=>localStorage.setItem(key,JSON.stringify(data));
-async function login(){
- const name = document.getElementById("person").value.trim();
- const email = document.getElementById("email").value.trim();
- const password = document.getElementById("password").value;
- const role = document.getElementById("role").value;
+let currentRole="";
+let currentName="";
 
- if(!name || !email || !password || !role){
-   alert("Please complete all fields.");
-   return;
- }
+function getData(key){
+return JSON.parse(localStorage.getItem(key)||"[]");
+}
 
- try {
-   const { signInWithEmailAndPassword } =
-     await import("https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js");
+function saveData(key,data){
+localStorage.setItem(key,JSON.stringify(data));
+}
 
-   const result = await signInWithEmailAndPassword(auth, email, password);
-
-   currentName = name;
-   currentRole = role;
-
-   document.getElementById("login").classList.add("hidden");
-   document.getElementById("portal").classList.remove("hidden");
-   document.getElementById("welcome").textContent =
-     "Welcome, " + name + " (" + role + ")";
-
-   if(["Teacher","Administrator"].includes(role)){
-     document.getElementById("noticeForm").classList.remove("hidden");
-     document.getElementById("homeworkForm").classList.remove("hidden");
-   }
-
-   render();
-
- } catch(error) {
-   alert("Login failed: " + error.message);
- }
+function login(){
+const name=document.getElementById("person").value.trim();
+const role=document.getElementById("role").value;
+if(!name||!role){
+document.getElementById("loginError").textContent="Please enter your name and select your role.";
+return;
+}
+currentName=name;
+currentRole=role;
+document.getElementById("login").classList.add("hidden");
+document.getElementById("dashboard").classList.remove("hidden");
+document.getElementById("welcome").textContent="Welcome, "+name;
+document.getElementById("roleText").textContent="Your selected role: "+role;
+document.getElementById("noticeForm").classList.toggle("hidden",role!=="Administrator");
+document.getElementById("homeworkForm").classList.toggle("hidden",role!=="Teacher"&&role!=="Administrator");
+render();
 }
 
 function logout(){
- document.getElementById("portal").classList.add("hidden");
- document.getElementById("login").classList.remove("hidden");
- currentName="";currentRole="";
+currentName="";
+currentRole="";
+document.getElementById("dashboard").classList.add("hidden");
+document.getElementById("login").classList.remove("hidden");
+document.getElementById("person").value="";
+document.getElementById("role").value="";
 }
-function show(id){
- ["notices","chat","homework"].forEach(x=>document.getElementById(x).classList.toggle("hidden",x!==id));
+
+function showSection(id){
+["notices","homework","messages"].forEach(section=>{
+document.getElementById(section).classList.toggle("hidden",section!==id);
+});
 }
-function render(){
- document.getElementById("noticeList").innerHTML=getData("iqra_notices").map(n=>`<div class="item"><b>${escapeHTML(n.author)}</b><p>${escapeHTML(n.text)}</p><span class="small">${escapeHTML(n.date)}</span></div>`).join("")||"No notices yet.";
- document.getElementById("messageList").innerHTML=getData("iqra_messages").map(m=>`<div class="item"><b>${escapeHTML(m.author)}</b><p>${escapeHTML(m.text)}</p><span class="small">${escapeHTML(m.date)}</span></div>`).join("")||"No messages yet.";
- document.getElementById("homeworkList").innerHTML=getData("iqra_homework").map(h=>`<div class="item"><b>${escapeHTML(h.title)}</b><p>${escapeHTML(h.text)}</p><span class="small">Posted by ${escapeHTML(h.author)} · ${escapeHTML(h.date)}</span></div>`).join("")||"No homework posted yet.";
-}
-function escapeHTML(s){
- return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
+
 function addNotice(){
- let text=document.getElementById("noticeText").value.trim();
- if(!text)return;
- let data=getData("iqra_notices");
- data.unshift({author:currentName,text,date:new Date().toLocaleString()});
- saveData("iqra_notices",data);
- document.getElementById("noticeText").value="";
- render();
+const value=document.getElementById("noticeInput").value.trim();
+if(!value)return;
+const data=getData("iqra_notices");
+data.unshift({text:value,by:currentName});
+saveData("iqra_notices",data);
+document.getElementById("noticeInput").value="";
+render();
 }
-function sendMessage(){
- let text=document.getElementById("messageText").value.trim();
- if(!text)return;
- let data=getData("iqra_messages");
- data.push({author:currentName+" ("+currentRole+")",text,date:new Date().toLocaleString()});
- saveData("iqra_messages",data);
- document.getElementById("messageText").value="";
- render();
-}
+
 function addHomework(){
- let title=document.getElementById("homeworkTitle").value.trim();
- let text=document.getElementById("homeworkText").value.trim();
- if(!title||!text){alert("Enter the subject and homework details.");return;}
- let data=getData("iqra_homework");
- data.unshift({author:currentName,title,text,date:new Date().toLocaleString()});
- saveData("iqra_homework",data);
- document.getElementById("homeworkTitle").value="";
- document.getElementById("homeworkText").value="";
- render();
+const value=document.getElementById("homeworkInput").value.trim();
+if(!value)return;
+const data=getData("iqra_homework");
+data.unshift({text:value,by:currentName});
+saveData("iqra_homework",data);
+document.getElementById("homeworkInput").value="";
+render();
+}
+
+function addMessage(){
+const value=document.getElementById("messageInput").value.trim();
+if(!value)return;
+const data=getData("iqra_messages");
+data.unshift({text:value,by:currentName,role:currentRole});
+saveData("iqra_messages",data);
+document.getElementById("messageInput").value="";
+render();
+}
+
+function render(){
+document.getElementById("noticeList").innerHTML=getData("iqra_notices").map(x=>'<div class="item">'+escapeHTML(x.text)+'<br><small>Posted by '+escapeHTML(x.by)+'</small></div>').join("")||"No notices yet.";
+document.getElementById("homeworkList").innerHTML=getData("iqra_homework").map(x=>'<div class="item">'+escapeHTML(x.text)+'<br><small>Added by '+escapeHTML(x.by)+'</small></div>').join("")||"No homework yet.";
+document.getElementById("messageList").innerHTML=getData("iqra_messages").map(x=>'<div class="item">'+escapeHTML(x.text)+'<br><small>'+escapeHTML(x.by)+' ('+escapeHTML(x.role)+')</small></div>').join("")||"No messages yet.";
+}
+
+function escapeHTML(value){
+return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
 </script>
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
-import { getAuth } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
-import { getFirestore } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
 
-const firebaseConfig = {
-  apiKey: "AIzaSyBF0EYcHPaUJ_dGgb9ALdwXHIwe2HiBH7M",
-  authDomain: "iqra-connect.firebaseapp.com",
-  projectId: "iqra-connect",
-  storageBucket: "iqra-connect.firebasestorage.app",
-  messagingSenderId: "892968045877",
-  appId: "1:892968045877:web:3ad479c60962967277507c",
-  measurementId: "G-XWVLB0TF83"
-};
-
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
-
-console.log("IQRA Connect Firebase connected!");
-</script> </body>
+</body>
 </html>
