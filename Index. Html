@@ -25,7 +25,22 @@ button.danger{background:#b33b3b}
 footer{text-align:center;color:#738078;padding:20px;font-size:13px}
 </style>
 </head>
-<body>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
+import { getAuth } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
+import { getFirestore } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  // Add your Firebase configuration here
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+console.log("IQRA Connect Firebase connected");
+</script><
+body>
 <header>
 <h1>IQRA CONNECT</h1>
 <p>Connecting Students, Teachers and Parents</p>
@@ -190,8 +205,8 @@ const firebaseConfig = {
   projectId: "iqra-connect",
   storageBucket: "iqra-connect.firebasestorage.app",
   messagingSenderId: "892968045877",
-  appId: "1:892968045877:web:b5e606e548e4844177507c",
-  measurementId: "G-79V3ZRC8GF"
+  appId: "1:892968045877:web:3ad479c60962967277507c",
+  measurementId: "G-XWVLB0TF83"
 };
 
 const app = initializeApp(firebaseConfig);
